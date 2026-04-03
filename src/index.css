@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --acid: #C8FF00;
+  --cyan: #00FFD1;
+  --crimson: #FF3366;
+  --amber: #FFB800;
+  --void: #0A0A0A;
+  --obsidian: #111111;
+  --graphite: #1A1A1A;
+  --slate: #222222;
+  --ghost: #2A2A2A;
+  --muted: #888888;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--void);
+  color: #F5F5F0;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--graphite);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--acid);
+  border-radius: 2px;
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+/* Light mode */
+html.light body {
+  background-color: #F5F5F0;
+  color: #0F0F0F;
+}
+
+/* Neo-brutalist card */
+.neo-card {
+  background: var(--graphite);
+  border: 1px solid var(--ghost);
+  position: relative;
+  overflow: hidden;
+}
+
+html.light .neo-card {
+  background: #FFFFFF;
+  border: 1.5px solid #0F0F0F;
+  box-shadow: 4px 4px 0px #0F0F0F;
+}
+
+.neo-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--acid), transparent);
+  opacity: 0.3;
+}
+
+/* Accent glows */
+.glow-acid {
+  box-shadow: 0 0 20px rgba(200, 255, 0, 0.15);
+}
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(0, 255, 209, 0.15);
+}
+.glow-crimson {
+  box-shadow: 0 0 20px rgba(255, 51, 102, 0.15);
+}
+
+/* Grid pattern background */
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(200, 255, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 255, 0, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Ticker animation */
+.ticker-wrap {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-content {
+  display: inline-block;
+  animation: ticker 30s linear infinite;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* MUI overrides */
+.MuiTooltip-tooltip {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 11px !important;
+  background: var(--graphite) !important;
+  border: 1px solid var(--ghost) !important;
+}
+
+/* Recharts overrides */
+.recharts-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+}
+.recharts-legend-item-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+}
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+
+/* Number counter */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.count-up {
+  animation: countUp 0.6s ease forwards;
+}
+
+/* Diagonal stripe pattern */
+.stripe-pattern {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 4px,
+    rgba(200, 255, 0, 0.05) 4px,
+    rgba(200, 255, 0, 0.05) 8px
+  );
+}
+
+/* Status indicators */
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Tab indicator */
+.tab-active {
+  position: relative;
+}
+.tab-active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--acid);
+}
+
+/* Scan line effect */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scan-effect::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 0%, rgba(200,255,0,0.02) 50%, transparent 100%);
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+}
+
+/* Transition all */
+* {
+  transition-property: background-color, border-color, color, opacity;
+  transition-duration: 0.2s;
+  transition-timing-function: ease;
+}
+
+button, a {
+  transition-property: all;
+  transition-duration: 0.15s;
+}
